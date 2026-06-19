@@ -29,7 +29,7 @@ export function RSVP() {
       return;
     }
     setSubmitting(true);
-    const { error } = await supabase.from("rsvps").insert(parsed.data);
+    const { error } = await (supabase.from("rsvps") as any).insert(parsed.data);
     setSubmitting(false);
     if (error) {
       setError("Something went wrong. Please try again.");
