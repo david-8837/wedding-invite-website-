@@ -31,7 +31,7 @@ export function EnvelopeIntro({ open, onOpen }: { open: boolean; onOpen: () => v
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.4 }}
-          className="fixed inset-0 z-[60] overflow-hidden bg-[#1a0510]"
+          className="fixed inset-0 z-[60] overflow-hidden bg-transparent"
         >
           {/* TOP flap — upper triangle */}
           <motion.div

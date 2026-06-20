@@ -40,24 +40,22 @@ function Invitation() {
   return (
     <div className="min-h-screen bg-cream">
       <EnvelopeIntro open={open} onOpen={() => setOpen(true)} />
-      {open && (
-        <main>
-          <Hero />
-          <Welcome />
-          <Countdown />
-          <Story />
-          <Schedule />
-          <Venue />
-          <DressCode />
-          <Gallery />
-          <Family />
-          <Gifts />
-          <RSVP />
-          <Contact />
-          <Footer />
-          <MusicToggle autoStart />
-        </main>
-      )}
+      <main>
+        <Hero />
+        <Welcome />
+        <Countdown />
+        <Story />
+        <Schedule />
+        <Venue />
+        <DressCode />
+        <Gallery />
+        <Family />
+        <Gifts />
+        <RSVP />
+        <Contact />
+        <Footer />
+        {open && <MusicToggle autoStart />}
+      </main>
     </div>
   );
 }
