@@ -1,10 +1,10 @@
 export const wedding = {
-  bride: "Paula",
-  groom: "Viktor",
+  bride: "Neha",
+  groom: "David",
   // ISO date/time of the ceremony (used for countdown)
-  date: "2026-07-05T16:00:00+02:00",
-  dateLabel: "05 . 07 . 2026",
-  longDate: "Sunday, 5 July 2026",
+  date: "2027-02-12T16:00:00+05:30",
+  dateLabel: "12 . 02 . 2027",
+  longDate: "Friday, 12 February 2027",
   venue: {
     name: "Chateau de Paon",
     address: "Petit Chemin de Saint-Gilles, 13200 Arles, France",
@@ -25,10 +25,10 @@ export const wedding = {
     { time: "21:00", label: "Dance & Music" },
   ],
   story: [
-    { icon: "❤", title: "First Meeting", date: "Spring 2019", text: "We met at a friend's dinner party in Paris — a single shared look across a candlelit table." },
-    { icon: "❤", title: "First Date", date: "Summer 2019", text: "A walk along the Seine that turned into hours of conversation and the first quiet promise." },
-    { icon: "❤", title: "Engagement", date: "Winter 2024", text: "He proposed under the soft snowfall in Provence, with a ring that had belonged to his grandmother." },
-    { icon: "❤", title: "Wedding Day", date: "05 July 2026", text: "And now — at last — we begin forever, surrounded by everyone we love." },
+    { icon: "✨", title: "First Meet", date: "03 January 2025", text: "The day our eyes met and the beautiful journey of our lives together began." },
+    { icon: "💍", title: "Heijingpot", date: "11 February 2027", text: "Our traditional engagement ceremony, surrounded by the blessings of our elders and loved ones." },
+    { icon: "❤", title: "Marriage", date: "12 February 2027", text: "The auspicious day we finally tie the knot and promise to be together for eternity." },
+    { icon: "🎉", title: "Mangani Chakkouba", date: "17 February 2027", text: "A grand feast to celebrate our union with family and friends in a joyous gathering." },
   ],
   family: {
     bride: [

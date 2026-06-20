@@ -2,6 +2,7 @@ import { motion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
 import { wedding } from "@/config/wedding";
 import { PetalRain } from "./PetalRain";
+import { MusicToggle } from "./MusicToggle";
 import heroBg from "@/assets/wedding/hero-chateau.jpg";
 import floral from "@/assets/wedding/floral-border.png";
 
@@ -20,7 +21,7 @@ export function Hero() {
           className="h-full w-full object-cover"
           fetchPriority="high"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-black/20 to-burgundy/80" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-burgundy/40 to-burgundy" />
       </motion.div>
 
       <PetalRain count={20} />
@@ -51,13 +52,12 @@ export function Hero() {
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1.8, delay: 0.8 }}
-          className="text-[clamp(3.5rem,16vw,8rem)] leading-[0.85] text-ivory"
+          className="flex flex-col items-center justify-center text-[clamp(3.5rem,16vw,8rem)] leading-none text-ivory"
           style={{ fontFamily: "Great Vibes, cursive", textShadow: "0 4px 30px rgba(0,0,0,0.4)" }}
         >
-          {wedding.groom}
-          <span className="mx-2 text-gold">&</span>
-          <br />
-          {wedding.bride}
+          <span>{wedding.groom}</span>
+          <span className="gold-shimmer-text relative z-10 my-1 block text-[0.6em] sm:my-3">&amp;</span>
+          <span className="relative z-0">{wedding.bride}</span>
         </motion.h1>
 
         <motion.p
@@ -70,15 +70,40 @@ export function Hero() {
           Save the Date
         </motion.p>
 
+        {/* Scroll down indicator */}
+        <motion.div
+          className="mt-10"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 2.5, duration: 1 }}
+        >
+          <motion.div
+            animate={{ y: [0, 8, 0] }}
+            transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+            className="flex flex-col items-center gap-2"
+          >
+            <span
+              className="text-xs tracking-[0.3em] uppercase text-ivory/50"
+              style={{ fontFamily: "Playfair Display, serif" }}
+            >
+              Scroll
+            </span>
+            <svg width="16" height="24" viewBox="0 0 16 24" fill="none" className="text-ivory/40">
+              <rect x="1" y="1" width="14" height="22" rx="7" stroke="currentColor" strokeWidth="1.5" />
+              <motion.circle
+                cx="8"
+                cy="8"
+                r="2"
+                fill="currentColor"
+                animate={{ cy: [7, 14, 7] }}
+                transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+              />
+            </svg>
+          </motion.div>
+        </motion.div>
+
         <div className="flex-1" />
       </div>
-
-      <img
-        src={floral}
-        alt=""
-        className="pointer-events-none absolute -bottom-2 left-0 right-0 z-10 w-full select-none"
-        loading="lazy"
-      />
     </section>
   );
 }

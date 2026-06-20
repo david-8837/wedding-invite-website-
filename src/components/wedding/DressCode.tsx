@@ -1,18 +1,12 @@
-import gents from "@/assets/wedding/gentlemen.jpg";
-import ladies from "@/assets/wedding/ladies.jpg";
+import groom from "@/assets/wedding/groom.png";
+import bride from "@/assets/wedding/bride.png";
 
-const palette = [
-  { name: "Burgundy", color: "#730021" },
-  { name: "Wine", color: "#800020" },
-  { name: "Champagne", color: "#E6D3A3" },
-  { name: "Cream", color: "#F8F4EE" },
-  { name: "Black", color: "#171717" },
-];
+
 
 function GoldFrame({ src, alt }: { src: string; alt: string }) {
   return (
     <div
-      className="relative rounded-sm p-3 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.5)]"
+      className="relative mx-auto w-[240px] rounded-sm p-3 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.5)] sm:w-[280px]"
       style={{
         background:
           "linear-gradient(135deg, #d4af37 0%, #f4e3a1 30%, #b8893a 60%, #f4e3a1 80%, #d4af37 100%)",
@@ -27,57 +21,59 @@ function GoldFrame({ src, alt }: { src: string; alt: string }) {
 export function DressCode() {
   return (
     <section className="relative bg-burgundy text-ivory">
-      <div className="mx-auto max-w-4xl px-6 py-24 text-center sm:py-32">
-        <h2 className="text-5xl sm:text-6xl" style={{ fontFamily: "Great Vibes, cursive" }}>
-          Dress Code
+      <div className="mx-auto max-w-3xl px-6 pb-12 pt-16 text-center sm:pb-20 sm:pt-24">
+        <h2 className="text-5xl sm:text-6xl text-balance" style={{ fontFamily: "Great Vibes, cursive" }}>
+          Traditional Attire
         </h2>
         <div className="gold-divider mx-auto mt-6 w-32" />
 
         <p
-          className="mx-auto mt-10 max-w-xl text-lg leading-relaxed text-ivory/85 sm:text-xl"
+          className="mx-auto mt-8 max-w-xl text-lg leading-[1.5] text-balance text-ivory/85 sm:text-xl"
           style={{ fontFamily: "Cormorant Garamond, serif" }}
         >
-          We kindly invite you to dress in elegant attire that reflects the
-          style and spirit of our special day.
+          We kindly invite you to grace our celebration in traditional Meitei attire. Let us honor our culture in
+          the colors of the earth, green, burgundy, and gold.
         </p>
 
-        <ul className="mt-10 flex flex-wrap justify-center gap-4">
-          {palette.map((c) => (
-            <li key={c.name} className="flex flex-col items-center gap-2">
-              <span
-                className="block h-14 w-14 rounded-full ring-2 ring-ivory/80 ring-offset-2 ring-offset-burgundy"
-                style={{ background: c.color }}
-                title={c.name}
-              />
-              <span className="text-xs tracking-[0.2em] uppercase text-ivory/70" style={{ fontFamily: "Playfair Display, serif" }}>
-                {c.name}
-              </span>
-            </li>
-          ))}
-        </ul>
 
-        <div className="mt-16 grid gap-12 sm:grid-cols-2">
-          <div>
-            <GoldFrame src={gents} alt="Gentlemen attire example" />
-            <h3 className="mt-6 text-3xl text-ivory" style={{ fontFamily: "Great Vibes, cursive" }}>
-              Gentlemen
-            </h3>
-            <p className="mt-2 text-base text-ivory/85" style={{ fontFamily: "Cormorant Garamond, serif" }}>
-              Well-tailored suits or tuxedos with classic dress shoes are preferred.
-            </p>
+
+        <div className="mx-auto mt-16 flex max-w-2xl flex-col gap-12">
+          {/* Gentlemen */}
+          <div className="flex flex-col items-center gap-6 sm:flex-row sm:text-left">
+            <GoldFrame src={groom} alt="Groom traditional attire" />
+            <div className="flex-1">
+              <h3 className="text-3xl text-ivory" style={{ fontFamily: "Great Vibes, cursive" }}>
+                Gentlemen
+              </h3>
+              <p className="mt-2 text-base text-ivory/85" style={{ fontFamily: "Cormorant Garamond, serif" }}>
+                Traditional Pheijom with
+                <br />
+                classic Pumyat and
+                <br />
+                elegant Khudei draping.
+              </p>
+            </div>
           </div>
-          <div>
-            <GoldFrame src={ladies} alt="Ladies attire example" />
-            <h3 className="mt-6 text-3xl text-ivory" style={{ fontFamily: "Great Vibes, cursive" }}>
-              Ladies
-            </h3>
-            <p className="mt-2 text-base text-ivory/85" style={{ fontFamily: "Cormorant Garamond, serif" }}>
-              Formal gowns and elegant, polished cocktail styles are encouraged.
-            </p>
+
+          {/* Ladies */}
+          <div className="flex flex-col items-center gap-6 sm:flex-row-reverse sm:text-right">
+            <GoldFrame src={bride} alt="Bride traditional attire" />
+            <div className="flex-1">
+              <h3 className="text-3xl text-ivory" style={{ fontFamily: "Great Vibes, cursive" }}>
+                Ladies
+              </h3>
+              <p className="mt-2 text-base text-ivory/85" style={{ fontFamily: "Cormorant Garamond, serif" }}>
+                Elegant Phanek Mapal Naibi,
+                <br />
+                graced with a beautiful
+                <br />
+                traditional Innaphi.
+              </p>
+            </div>
           </div>
         </div>
       </div>
-      <div className="torn-bottom h-10 w-full bg-cream" />
+      <div className="torn-top -mt-2 h-10 w-full bg-cream" />
     </section>
   );
 }
